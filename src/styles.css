@@ -319,9 +319,9 @@ em {
   font-weight: 400;
 }
 .ribbon {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-evenly;
   gap: 26px;
   background: #f4e7d6;
   border-block: 1px solid #e6d6bf;
@@ -330,7 +330,17 @@ em {
   font-size: 1.5rem;
   font-style: italic;
 }
-.ribbon-flower {
+.ribbon-item {
+  position: relative;
+  text-align: center;
+  white-space: nowrap;
+}
+.ribbon-item + .ribbon-item::before {
+  content: "✳";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translate(-50%, -50%);
   font-size: 1.8rem;
   color: var(--orange);
   font-style: normal;
@@ -424,14 +434,15 @@ em {
 }
 .story-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 90px;
   align-items: center;
 }
 .story-visual img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 5px;
   mix-blend-mode: multiply;
 }
@@ -719,6 +730,16 @@ em {
     display: none;
   }
 }
+@media (max-width: 900px) {
+  .story-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+  .story-visual {
+    width: min(100%, 450px);
+    margin-inline: auto;
+  }
+}
 @media (max-width: 760px) {
   .wrap {
     width: calc(100% - 40px);
@@ -822,17 +843,16 @@ em {
     bottom: 18px;
   }
   .ribbon {
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 18px 15px;
-    font-size: 1.1rem;
+    --ribbon-gap: clamp(6px, 1.8vw, 14px);
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    gap: var(--ribbon-gap);
+    padding: 18px 12px;
+    font-size: clamp(0.625rem, 2.9vw, 1.1rem);
   }
-  .ribbon-flower {
-    font-size: 1.1rem;
-  }
-  .ribbon > span:last-child {
-    display: none;
+  .ribbon-item + .ribbon-item::before {
+    left: calc(var(--ribbon-gap) / -2);
+    font-size: 1.1em;
   }
   .section {
     padding-block: 60px;
@@ -958,13 +978,6 @@ em {
   }
   .product-photo {
     height: 205px;
-  }
-  .ribbon {
-    gap: 10px;
-    font-size: 0.98rem;
-  }
-  .ribbon-flower {
-    font-size: 0.9rem;
   }
   .image-caption strong {
     font-size: 1rem;

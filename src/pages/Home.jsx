@@ -76,13 +76,10 @@ export default function Home() {
       </section>
 
       <div className="ribbon" aria-label="Nuestras especialidades">
-        <span>Panadería</span>
-        <span className="ribbon-flower">✳</span>
-        <span>Confitería</span>
-        <span className="ribbon-flower">✳</span>
-        <span>Dulces momentos</span>
-        <span className="ribbon-flower">✳</span>
-        <span>Desde 1958</span>
+        <span className="ribbon-item">Panadería</span>
+        <span className="ribbon-item">Confitería</span>
+        <span className="ribbon-item">Dulces momentos</span>
+        <span className="ribbon-item">Desde 1958</span>
       </div>
 
       <section className="section wrap" id="productos">
